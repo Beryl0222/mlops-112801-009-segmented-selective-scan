@@ -1,0 +1,281 @@
+{
+  "models": {
+    "X": {
+      "groups": [
+        {
+          "id": "slow",
+          "poles": [
+            [
+              -7e-07,
+              1.5
+            ],
+            [
+              -3e-09,
+              0
+            ]
+          ],
+          "initial": [
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "fast",
+          "poles": [
+            [
+              -6,
+              0.25
+            ]
+          ],
+          "initial": [
+            [
+              0.125,
+              -1
+            ]
+          ]
+        }
+      ]
+    },
+    "Y": {
+      "groups": [
+        {
+          "id": "slow",
+          "poles": [
+            [
+              -0.01,
+              1.5
+            ],
+            [
+              -3e-09,
+              0
+            ]
+          ],
+          "initial": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "id": "fast",
+          "poles": [
+            [
+              -6,
+              0.25
+            ]
+          ],
+          "initial": [
+            [
+              0.125,
+              -1
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "stream_events": [
+    {
+      "stream": "red",
+      "frame": 0,
+      "group": "slow",
+      "kind": "observed",
+      "dt": 0.125,
+      "drive": [
+        [
+          2,
+          1
+        ],
+        [
+          0.5,
+          0
+        ]
+      ],
+      "output": [
+        [
+          1,
+          0
+        ],
+        [
+          0.125,
+          0
+        ]
+      ],
+      "gate": 0.75
+    },
+    {
+      "stream": "red",
+      "frame": 1,
+      "group": "slow",
+      "kind": "unknown"
+    },
+    {
+      "stream": "blue",
+      "frame": 0,
+      "group": "fast",
+      "kind": "observed",
+      "dt": 0.5,
+      "drive": [
+        [
+          0.5,
+          0.125
+        ]
+      ],
+      "output": [
+        [
+          0.75,
+          0.5
+        ]
+      ],
+      "gate": 1
+    },
+    {
+      "stream": "red",
+      "frame": 2,
+      "group": "slow",
+      "kind": "elapse",
+      "dt": 4096
+    },
+    {
+      "stream": "red",
+      "frame": 3,
+      "group": "slow",
+      "kind": "reset"
+    },
+    {
+      "stream": "red",
+      "frame": 4,
+      "group": "slow",
+      "kind": "observed",
+      "dt": 0.001953125,
+      "drive": [
+        [
+          1,
+          0
+        ],
+        [
+          0.5,
+          0.125
+        ]
+      ],
+      "output": [
+        [
+          1,
+          0
+        ],
+        [
+          0.5,
+          0
+        ]
+      ],
+      "gate": 1
+    },
+    {
+      "stream": "blue",
+      "frame": 1,
+      "group": "fast",
+      "kind": "elapse",
+      "dt": 0.125
+    },
+    {
+      "stream": "red",
+      "frame": 1,
+      "group": "slow",
+      "kind": "observed",
+      "dt": 0.5,
+      "drive": [
+        [
+          1,
+          0.25
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "output": [
+        [
+          0.25,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "gate": 0.5
+    }
+  ],
+  "requests": [
+    {
+      "model": "X",
+      "stream": "red",
+      "frames": [
+        0,
+        2,
+        4
+      ],
+      "chunks": [
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "model": "X",
+      "stream": "blue",
+      "frames": [
+        0,
+        1
+      ],
+      "chunks": [
+        1,
+        1
+      ]
+    },
+    {
+      "model": "Y",
+      "stream": "red",
+      "frames": [
+        4
+      ],
+      "chunks": [
+        3,
+        2
+      ]
+    }
+  ],
+  "load": {
+    "frames": 32768,
+    "streams": 5,
+    "states": 48,
+    "seed": 7118,
+    "window_intervals": [
+      [
+        0,
+        50
+      ],
+      [
+        2048,
+        2098
+      ],
+      [
+        32500,
+        32550
+      ]
+    ],
+    "workspace_bytes": 4600000
+  }
+}
