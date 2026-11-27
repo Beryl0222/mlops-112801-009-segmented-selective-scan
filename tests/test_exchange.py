@@ -30,3 +30,14 @@ class ExchangeTest(unittest.TestCase):
         first, second = self.data["models"].values()
         self.assertEqual(len(first["groups"][0]["poles"]), len(second["groups"][0]["poles"]))
         self.assertNotEqual(first["groups"][0]["poles"], second["groups"][0]["poles"])
+
+    def test_real_pole_uses_real_drive_and_readout(self):
+        groups = {item["id"]: item for item in self.data["models"]["X"]["groups"]}
+        for event in self.data["stream_events"]:
+            if event["kind"] != "observed":
+                continue
+            poles = groups[event["group"]]["poles"]
+            for index, pole in enumerate(poles):
+                if pole[1] == 0:
+                    self.assertEqual(event["drive"][index][1], 0)
+                    self.assertEqual(event["output"][index][1], 0)
